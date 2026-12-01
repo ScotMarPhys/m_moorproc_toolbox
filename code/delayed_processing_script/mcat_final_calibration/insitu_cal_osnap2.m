@@ -301,8 +301,8 @@ for i = 1 : ninst
     plot(bottle.p0av(:,i),mc.dp(:,i),'color',col(i),'marker',mrk(i),'linestyle',lin(i)); hold on
 end
 
-subplot(1,sub,1)
-num_legend(instr','''best''',5)  %legend
+subplot(1,sub,3) % changed legend to link with subplot3 - trying to get legend to display outside of figure plot area 
+num_legend(instr','bestoutside',5)  %legend east changed from '''best'''
 %num_legend(instr','southeast',5)  %legend
 
 for i = 1:ninst

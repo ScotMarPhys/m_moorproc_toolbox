@@ -335,7 +335,7 @@ elseif strcmp(p_insitucal.cruise,'dy214') & p_insitucal.cast == 20
     p_insitucal.t_interval     = [-.02 .02];
     p_insitucal.dp_interval    = [-10 10];   
     p_insitucal.p_interval       = [0 2500];
-    p_insitucal.average_interval = [500 1500];% [1000 2150];
+    p_insitucal.average_interval = [500 1600];% [1000 2150];
 elseif strcmp(p_insitucal.cruise,'dy214') & p_insitucal.cast == 42
     p_insitucal.c_interval     = [-0.03 0.06]; 
     p_insitucal.t_interval     = [-.02 .02];
