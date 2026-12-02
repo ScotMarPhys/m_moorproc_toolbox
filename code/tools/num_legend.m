@@ -41,7 +41,7 @@ str  = num2str(num,fmt);
 nnum = length(num); 
 nstr = []; 
 
-for i = 1:nnum,
+for i = 1:nnum
  nstr = [nstr,'str(',num2str((i-1)*digit+1),':',num2str(i*digit),'),']; 
 end
 %keyboard
