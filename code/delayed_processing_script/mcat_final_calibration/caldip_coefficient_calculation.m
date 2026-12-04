@@ -36,6 +36,8 @@ elseif strcmp(p_insitucal.cruise,'dy078') | strcmp(p_insitucal.cruise,'ar304') |
     p_insitucal.interval_move  = [-600 600]*2; % bottlestop can be up to 20 mins for 02 sensors
 elseif strcmp(p_insitucal.cruise,'jc238')
     p_insitucal.interval_move  = [-300 300]; % [-600 600] for RHADCP_SJ
+elseif strcmp(p_insitucal.cruise,'dy214') & (p_insitucal.cast == 4)
+    p_insitucal.interval_move  = [-300 300];
 else
     p_insitucal.interval_move  = [-480 480];    
 end
