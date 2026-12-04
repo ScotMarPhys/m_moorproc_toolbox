@@ -46,17 +46,13 @@ for i = 1:nnum
 end
 %keyboard
 if ~isstr(loc)
-  if isempty(handle)
-    eval(['legend(',nstr,num2str(loc),')'])
-  else
-    eval(['legend(handle,',nstr,num2str(loc),')'])
-  end
+    if isempty(handle)
+        eval(['legend(',nstr,num2str(loc),')'])
+    else
+        eval(['legend(handle,',nstr,num2str(loc),')'])
+    end
 else
-   if isempty(handle)
-    %eval(['legend(' nstr '''location'','' loc '')'])
-    eval(['legend(' nstr(1:end-1) ')'])
-  else
-    eval(['legend(handle,' nstr '''location'',''' loc ''')'])
-  end   
+    eval(['legend(' nstr '''location'',''' loc ''')']) % was ['legend(handle,' nstr '''location'',''' loc ''')'] 03/12/2026
+
 end
     
