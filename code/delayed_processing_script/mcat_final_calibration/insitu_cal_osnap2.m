@@ -302,7 +302,7 @@ for i = 1 : ninst
 end
 
 subplot(1,sub,3) % changed legend to link with subplot3 - trying to get legend to display outside of figure plot area 
-num_legend(instr','south',5)  %legend east changed from '''best'''
+num_legend(instr','bestoutside',5)  %legend east changed from '''best'''
 %num_legend(instr','southeast',5)  %legend
 
 for i = 1:ninst
