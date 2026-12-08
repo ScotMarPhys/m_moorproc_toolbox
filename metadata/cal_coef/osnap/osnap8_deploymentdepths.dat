@@ -5,7 +5,7 @@ Mooring    = rtwb1_08_2024
 Mooring    = rtwb2_08_2024
 Mooring    = ib4_04_2024
 Mooring    = ib5_04_2024
-Mooring    = DM
+Mooring    = dm_2024
 Mooring	   = rhadcp1_03_2024
 Columns    = z:instrument:serialnumber
 51      337     3279
