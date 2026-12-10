@@ -19,7 +19,7 @@ warning off
 % Load all the structure paths and paramter options
 use p_hydrogrid
 %  Load data
-info       = [info_path,moor,'info.dat'];
+info       = [mooringpath,'\',moor,'\',moor,'info.dat'];
 [sn_info,id_info,wd,lt,ln,start_date,start_time,end_date,end_time] = ...
     rodbload(info,'serialnumber:instrument:Waterdepth:Latitude:Longitude:Start_Date:Start_Time:End_Date:End_Time');
 start = [start_date' start_time(1)+start_time(2)/60];
@@ -36,6 +36,7 @@ stop  = [end_date' end_time(1)+end_time(2)/60];
 %     c_mc      = dum2nan(c,dum);
 %     p_mc      = dum2nan(p,dum);
 % else
+  %  mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']']; 
     mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']'];  
     [yy_mc,mm,dd,hh,t,c,p,sn_mc,depth_mc] = ...
         rodbload(mc_path,'yy:mm:dd:hh:t:c:p:SerialNumber:Instrdepth');

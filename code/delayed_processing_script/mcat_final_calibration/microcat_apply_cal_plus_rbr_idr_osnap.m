@@ -20,7 +20,7 @@ global basedir datadir execdir pathgit pathosnap progdir % 14/01/2025
 
 % path of the mooring data define in the startup file under osnap/
 
-%moor = 'rteb1_08_2024'; % missing ODO data - 21320, missing cal dip for
+moor = 'rteb1_08_2024'; % missing ODO data - 21320, missing cal dip for
 %SBE16+
 %moor = 'rtwb1_08_2024'; %08/12/2026 - HS/SJ
 %moor = 'rtwb2_08_2024'; %08/12/2026 - HS/SJ
