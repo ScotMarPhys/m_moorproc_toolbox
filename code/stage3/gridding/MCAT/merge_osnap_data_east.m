@@ -32,6 +32,7 @@
 % * Sept 2013 - added in name of cliamtology (e.g. hbase or argo)
 % * Jan 2017 - Adapted for OSNAP mooring (by L. Houpert)
 
+data_version = 'v0';
 
 if exist('moor','var')
 else
@@ -49,6 +50,13 @@ col         = {'r','b','m','c','g','y','r--','b--','m--','c--','g--','y--','r:',
 
 [~,idx]=unique(cell2mat(moor),'rows');
 moor =  moor(idx,:);
+
+jg_start_str = datestr(jg_start,'yyyymm');
+jg_end_str = datestr(jg_end,'yyyymm');
+
+boundarydir = [p_hydrogrid.grdatdir '/DAT/'];
+
+
 
 % DEFINE OUTPUTFILES
 outputfile_stacked = ['Hydro_rteb_stacked_' jg_start_str '_' jg_end_str,...
@@ -90,7 +98,7 @@ S1 = zeros(length(sn1), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn1)
     
-    infile = [hydrodir, mooring1{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, mooring1{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -162,7 +170,7 @@ S2 = zeros(length(sn2), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn2)
     
-    infile = [hydrodir, mooring2{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, mooring2{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -234,7 +242,7 @@ S3 = zeros(length(sn3), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn3)
     
-    infile = [hydrodir, mooring3{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, mooring3{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -296,7 +304,7 @@ S4 = zeros(length(sn4), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn4)
     
-    infile = [hydrodir, mooring4{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, mooring4{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -361,7 +369,7 @@ S5 = zeros(length(sn5), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn5)
     
-    infile = [hydrodir, mooring5{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, mooring5{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -423,7 +431,7 @@ P6 = zeros(length(sn6), length(JG));
 S6 = zeros(length(sn6), length(JG));
 
 i = 1; j = 1;    
-infile = [hydrodir, mooring6{i,:}, '_grid.mat'];
+infile = [p_hydrogrid.hydrodir, mooring6{i,:}, '_grid.mat'];
 load(infile);
 
 for i = 1: length(sn6)
@@ -487,7 +495,7 @@ P7 = zeros(length(sn7), length(JG));
 S7 = zeros(length(sn7), length(JG));
 
 i = 1; j = 1;    
-infile = [hydrodir, mooring7{i,:}, '_grid.mat'];
+infile = [p_hydrogrid.hydrodir, mooring7{i,:}, '_grid.mat'];
 load(infile);
 
 for i = 1: length(sn7)
@@ -532,6 +540,75 @@ for i = 1: length(sn7)
 end
 
 
+
+
+% OSNAP 8 (DY181 --> DY214)
+disp('---------  OSNAP 8 (DY181 --> DY214) ---------')
+fileID7 = fopen([boundarydir, moor{8}, '.dat']);
+delimiter = {'\t',' '};
+startRow = 6;
+formatSpec = '%s%f%f%f%f%*s%*s%[^\n\r]';
+file8_data = textscan(fileID8, formatSpec, 'Delimiter', delimiter, 'MultipleDelimsAsOne', true, 'HeaderLines' ,startRow-1, 'ReturnOnError', false);
+% % Close the text file.
+fclose(fileID8);
+mooring8 = file8_data{1};
+sn8      = file8_data{2};
+mc8      = file8_data{3};
+z8       = file8_data{4};
+lon8     = file8_data{5};
+
+T8 = zeros(length(sn8), length(JG));
+P8 = zeros(length(sn8), length(JG));
+S8 = zeros(length(sn8), length(JG));
+
+i = 1; j = 1;    
+infile = [p_hydrogrid.hydrodir, mooring8{i,:}, '_grid.mat'];
+load(infile);
+
+for i = 1: length(sn8)
+    jdnew = datenum(gregorian(jd));    
+    sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
+    salinity    = interp1(jdnew(1:end-1), Sfs((i),1:end-1)', JG)';
+    temp        = interp1(jdnew(1:end-1), Tfs((i),1:end-1)', JG)';
+    pressure    = interp1(jdnew(1:end-1), Pfs((i),1:end-1)', JG)';
+    % SJ: the indexing below only seems to work when there are no gaps in
+    % the instruments but caused error in Dep 4.
+%     salinity    = interp1(jdnew(1:end-1), Sfs(mc4(i),1:end-1)', JG)';
+%     temp        = interp1(jdnew(1:end-1), Tfs(mc4(i),1:end-1)', JG)';
+%     pressure    = interp1(jdnew(1:end-1), Pfs(mc4(i),1:end-1)', JG)';
+    Sfs8(j,:) = salinity;
+    Pfs8(j,:) = pressure;
+    Tfs8(j,:) = temp;
+    
+    j = j + 1;
+    
+    if mc_check_plot
+        figure(80021)
+        hold on; box on;
+        plot(JG, Sfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - ABSOLUTE SALINITY')
+        
+        figure(80022)
+        hold on; box on;
+        plot(JG, Tfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - CONSERVATIVE TEMPERATURE')
+        
+        figure(800220)
+        hold on; box on;
+        plot(JG, gsw_rho(Sfs8(i, :),Tfs8(i, :),0)-1000, col{:,i},'LineWidth',2);
+        title('OSNAP 8 - POTENTIAL DENSITY')      
+    
+        figure(80023)
+        hold on; box on;
+        plot(JG, Pfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - PRESSURE')
+    end
+    
+end
+
+
+
+
 %% 3. CONCATENATE AND ORDER THE MATRICES
 % This step adds alll the matrices for the deployments together to form large 
 % data sets. These are then sorted into pressure order at every time step before 
@@ -544,6 +621,7 @@ PDENfs4 = gsw_rho(Sfs4,Tfs4,0) - 1000;
 PDENfs5 = gsw_rho(Sfs5,Tfs5,0) - 1000;
 PDENfs6 = gsw_rho(Sfs6,Tfs6,0) - 1000;
 PDENfs7 = gsw_rho(Sfs7,Tfs7,0) - 1000;
+PDENfs8 = gsw_rho(Sfs8,Tfs8,0) - 1000;
 
 figure(11)   %  graph of the data to show that it is all there!
 clf;
@@ -556,6 +634,7 @@ plot(JG , Tfs4, 'r.')
 plot(JG , Tfs5, 'm.')
 plot(JG , Tfs6, 'k.')
 plot(JG , Tfs7, 'b.')
+plot(JG , Tfs8, 'g.')
 
 ylabel('C')
 datetick
@@ -570,6 +649,7 @@ plot(JG , Sfs4, 'r.')
 plot(JG , Sfs5, 'm.')
 plot(JG , Sfs6, 'k.')
 plot(JG , Sfs7, 'b.')
+plot(JG , Sfs8, 'g.')
 
 ylabel('SAL.')
 datetick
@@ -590,6 +670,7 @@ plot(JG , Pfs4, 'r.')
 plot(JG , Pfs5, 'm.')  
 plot(JG , Pfs6, 'k.')  
 plot(JG , Pfs7, 'b.')  
+plot(JG , Pfs8, 'g.')  
 ylabel('dbar')
 datetick
 title('PRES')   
@@ -603,6 +684,7 @@ plot(JG , PDENfs4, 'r.')
 plot(JG , PDENfs5, 'm.')
 plot(JG , PDENfs6, 'k.')
 plot(JG , PDENfs7, 'b.')
+plot(JG , PDENfs8, 'g.')
 ylabel('kg/m3.')
 datetick
 title('POT. DENS')   

@@ -36,8 +36,13 @@ stop  = [end_date' end_time(1)+end_time(2)/60];
 %     c_mc      = dum2nan(c,dum);
 %     p_mc      = dum2nan(p,dum);
 % else
-  %  mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']']; 
-    mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']'];  
+   
+
+
+  mc_index = find(id_info > 330 & id_info < 340);
+  mc_ind = 1:length(mc_index); 
+    mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']'];
+    % mc_path = [mooringpath,'/',moor,'/microcat/[',num2str(mc_ind'),']'];  
     [yy_mc,mm,dd,hh,t,c,p,sn_mc,depth_mc] = ...
         rodbload(mc_path,'yy:mm:dd:hh:t:c:p:SerialNumber:Instrdepth');
     jd_mc     = julian(yy_mc,mm,dd,hh);
@@ -144,7 +149,7 @@ for i = 1 : m
         % save de-spike plots
         ylabel('S_{A} (g kg^{-1})');
         title(['intrument' num2str(i)]);
-        savename=[basedir '/Figures/' moor '/despike_instrument' num2str(i)];
+        savename=[p_hydrogrid.figdir '/' moor '/despike_instrument' num2str(i)];
         print(figure(989),'-dpng',savename);
     end
     close('all')
@@ -336,7 +341,7 @@ else
     c=colorbar;
     ylabel('Instrument number');
     ylabel(c,'\celsius C')
-    savename=[basedir '/Figures/' moor '/T'];
+    savename=[p_hydrogrid.figdir '/' moor '/T'];
     print(gcf, '-dpng',savename);
     
     figure;
@@ -345,14 +350,14 @@ else
     c=colorbar;
     ylabel('Instrument number');
     ylabel(c,'g kg^{-1}')
-    savename=[basedir '/Figures/' moor '/SA'];
+    savename=[p_hydrogrid.figdir '/' moor '/SA'];
     print(gcf, '-dpng',savename);
     
     figure;    
     plot(Pfs'); title('Pressure');
     ylabel('db')
     axis ij;
-    savename=[basedir '/Figures/' moor '/P'];
+    savename=[p_hydrogrid.figdir '/' moor '/P'];
     print(gcf, '-dpng',savename);
     
     figure;
@@ -362,7 +367,7 @@ else
     c=colorbar;
     ylabel('Instrument number');
     ylabel(c,'kg m^{3}')      
-    savename=[basedir '/Figures/' moor '/rho'];
+    savename=[p_hydrogrid.figdir '/' moor '/rho'];
     print(gcf, '-dpng',savename);
     
 end
@@ -378,7 +383,7 @@ for ijj=1:length(jd)
 end
     
 % Save data
-save([out_path outname],'Tfs','Sfs', 'Pfs', 'TGfs', 'SGfs', 'jd',...
+save([hydrodir '/'  outname],'Tfs','Sfs', 'Pfs', 'TGfs', 'SGfs', 'jd',...
     'p_grid','co', 'T', 'C', 'SA', 'P', 'jd_grid', 'Pf', 'Tf', 'Sf');
 % Add interpolated data to graphics 
 [~,n] = size(TGfs);
@@ -403,8 +408,8 @@ grid on
 xlabel('S_{A} (g kg^{-1})');
 ylabel('CT (\celsius C)')
 title('\Theta-S_{A}')
-print([out_path filesep 'hydro_grid_' moor '_theta_s'],'-dpng')
-savename=[basedir '/Figures/' moor '/_theta_s'];
+print([hydrodir '/' 'hydro_grid_' moor '_theta_s'],'-dpng')
+savename=[p_hydrogrid.figdir '/' moor '/_theta_s'];
 print(gcf, '-dpng',savename);
     
 % Plot anomalies of non-gridded data
@@ -455,9 +460,9 @@ if size(Tf,1) >1
     
     orient landscape
     
-    print([out_path filesep 'hydro_grid_' moor '_ta_sa'],'-dpng')
+    print([hydrodir '/' 'hydro_grid_' moor '_ta_sa'],'-dpng')
         
-    savename=[basedir '/Figures/' moor '/TS_ANOM'];
+    savename=[p_hydrogrid.figdir '/' moor '/TS_ANOM'];
     print(gcf, '-dpng',savename);
 end
 %% *Sub routines*
