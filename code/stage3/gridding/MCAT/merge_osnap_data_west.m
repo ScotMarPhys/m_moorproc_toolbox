@@ -42,6 +42,7 @@ else
     moor{5} = 'rtwb_osnap_05_2018';
     moor{6} = 'rtwb_osnap_06_2020';
     moor{7} = 'rtwb_osnap_07_2022';
+    moor{8} = 'rtwb_osnap_07_2024';
 end
 % SET PLOT COLORS
 
@@ -51,6 +52,9 @@ col             = {'r','b','m','c','g','y','r--','b--','m--','c--','g--','y--','
 
 [~,idx]=unique(cell2mat(moor),'rows');
 moor =  moor(idx,:);
+
+
+boundarydir = [p_hydrogrid.grdatdir '/DAT/'];
 
 % DEFINE OUTPUTFILES
 outputfile_stacked = ['Hydro_rtwb_stacked_' jg_start_str '_' jg_end_str,...
@@ -75,7 +79,7 @@ lon1     = file1_data{5};
 j = 1;
 for i = 1: length(sn1)
     
-    infile = [hydrodir, mooring1{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring1{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -137,7 +141,7 @@ S2 = zeros(length(sn2), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn2)
     
-    infile = [hydrodir, mooring2{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring2{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -197,7 +201,7 @@ S3 = zeros(length(sn3), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn3)
     
-    infile = [hydrodir, mooring3{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring3{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -257,7 +261,7 @@ S4 = zeros(length(sn4), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn4)
     
-    infile = [hydrodir, mooring4{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring4{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -317,7 +321,7 @@ S5 = zeros(length(sn5), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn5)
     
-    infile = [hydrodir, mooring5{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring5{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -378,7 +382,7 @@ S6 = zeros(length(sn6), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn6)
     
-    infile = [hydrodir, mooring6{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring6{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -439,7 +443,7 @@ S7 = zeros(length(sn7), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn7)
     
-    infile = [hydrodir, mooring7{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring7{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -477,6 +481,76 @@ for i = 1: length(sn7)
 end
 
 
+
+
+
+% OSNAP 8 (DY181 --> DY214)
+
+disp('---------  OSNAP 8 (DY181 --> DY214) ---------')
+fileID8 = fopen([boundarydir, moor{8}, '.dat']);
+delimiter = {'\t',' '};
+startRow = 6;
+formatSpec = '%s%f%f%f%f%*s%*s%[^\n\r]';
+file8_data = textscan(fileID8, formatSpec, 'Delimiter', delimiter, 'MultipleDelimsAsOne', true, 'HeaderLines' ,startRow-1, 'ReturnOnError', false);
+fclose(fileID8);
+
+mooring8 = file8_data{1};
+sn8      = file8_data{2};
+mc8      = file8_data{3};
+z8       = file8_data{4};
+lon8     = file8_data{5};
+
+T8 = zeros(length(sn8), length(JG));
+P8 = zeros(length(sn8), length(JG));
+S8 = zeros(length(sn8), length(JG));
+
+i = 1; j = 1;
+for i = 1: length(sn8)
+    
+    infile = [p_hydrogrid.hydrodir, '\', mooring8{i,:}, '_grid.mat'];
+    load(infile);
+    jdnew = datenum(gregorian(jd));    
+    sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
+    salinity    = interp1(jdnew(1:end-1), Sfs(mc8(i),1:end-1)', JG)';
+    temp        = interp1(jdnew(1:end-1), Tfs(mc8(i),1:end-1)', JG)';
+    pressure    = interp1(jdnew(1:end-1), Pfs(mc8(i),1:end-1)', JG)';
+    Sfs8(j,:) = salinity;
+    Pfs8(j,:) = pressure;
+    Tfs8(j,:) = temp;
+    
+    j = j + 1;
+    
+    if mc_check_plot
+        figure(80021)
+        hold on; box on;
+        plot(JG, Sfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - SALINITY')
+        
+        figure(80022)
+        hold on; box on;
+        plot(JG, Tfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - TEMPERATURE')
+        
+        figure(800220)
+        hold on; box on;
+        plot(JG, gsw_rho(Sfs8(i, :),Tfs8(i, :),0)-1000, col{:,i},'LineWidth',2);
+        title('OSNAP 8 - POTENTIAL DENSITY')      
+    
+        figure(80023)
+        hold on; box on;
+        plot(JG, Pfs8(i, :), col{:,i},'LineWidth',2);
+        title('OSNAP 8 - PRESSURE')
+    end
+    
+end
+
+
+
+
+
+
+
+
 close all
 %% 2. CONCATENATE AND ORDER THE MATRICES
 
@@ -493,6 +567,8 @@ PDENfs4 = gsw_rho(Sfs4,Tfs4,0) - 1000;
 PDENfs5 = gsw_rho(Sfs5,Tfs5,0) - 1000;
 PDENfs6 = gsw_rho(Sfs6,Tfs6,0) - 1000;
 PDENfs7 = gsw_rho(Sfs7,Tfs7,0) - 1000;
+PDENfs8 = gsw_rho(Sfs8,Tfs8,0) - 1000;
+
 
     
 figure(11)   %  graph of the data to show that it is all there!
@@ -506,6 +582,7 @@ plot(JG , Tfs4, 'color',[0.4940 0.1840 0.5560])
 plot(JG , Tfs5, 'color',[0.4660 0.6740 0.1880])
 plot(JG , Tfs6, 'color',[0.3010 0.7450 0.9330])
 plot(JG , Tfs7, 'color',[0 0.4470 0.7410])
+plot(JG , Tfs8, 'color',[0.8500 0.3250 0.0980])
 ylabel('C')
 datetick
 title('TEMPERATURE')
@@ -519,13 +596,14 @@ plot(JG , Sfs4, 'color',[0.4940 0.1840 0.5560])
 plot(JG , Sfs5, 'color',[0.4660 0.6740 0.1880])
 plot(JG , Sfs6, 'color',[0.3010 0.7450 0.9330])  
 plot(JG , Sfs7, 'color',[0 0.4470 0.7410])  
+plot(JG , Sfs8, 'color',[0.8500 0.3250 0.0980])  
 ylabel('SAL.')
 datetick
 title('SALINITY')
     
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)
-if ~exist([grdatdir 'otherfigure' filesep],'dir');mkdir([grdatdir 'otherfigure' filesep]);end
-print('-dpng',[grdatdir 'otherfigure' filesep  'RTWBmerged_beforegrid_check1'])
+if ~exist([p_hydrogrid.grdatdir 'otherfigure' filesep],'dir');mkdir([p_hydrogrid.grdatdir 'otherfigure' filesep]);end
+print('-dpng',[p_hydrogrid.grdatdir 'otherfigure' filesep  'RTWBmerged_beforegrid_check1'])
 
 figure(10)   %  graph of the data to show that it is all there!
 clf;
@@ -538,6 +616,7 @@ plot(JG , Pfs4, 'r.')
 plot(JG , Pfs5, 'm.')
 plot(JG , Pfs6, 'k.')
 plot(JG , Pfs7, 'b.')
+plot(JG , Pfs8, 'g.')
 ylabel('dbar')
 datetick
 title('PRES')   
@@ -551,17 +630,18 @@ plot(JG , PDENfs4, 'r.')
 plot(JG , PDENfs5, 'm.') 
 plot(JG , PDENfs6, 'k.') 
 plot(JG , PDENfs7, 'b.') 
+plot(JG , PDENfs8, 'g.') 
 ylabel('kg/m3.')
 datetick
 title('POT. DENS')   
 
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir 'otherfigure' filesep  'RTWBmerged_beforegrid_check2'])
+print('-dpng',[p_hydrogrid.grdatdir 'otherfigure' filesep  'RTWBmerged_beforegrid_check2'])
 
 % all the matrices for the deployments stacked together
-Pfs     = [Pfs1;Pfs2;Pfs3;Pfs4;Pfs5;Pfs6;Pfs7];
-Sfs     = [Sfs1;Sfs2;Sfs3;Sfs4;Sfs5;Sfs6;Sfs7];
-Tfs     = [Tfs1;Tfs2;Tfs3;Tfs4;Tfs5;Tfs6;Tfs7];
+Pfs     = [Pfs1;Pfs2;Pfs3;Pfs4;Pfs5;Pfs6;Pfs7;Pfs8];
+Sfs     = [Sfs1;Sfs2;Sfs3;Sfs4;Sfs5;Sfs6;Sfs7;Sfs8];
+Tfs     = [Tfs1;Tfs2;Tfs3;Tfs4;Tfs5;Tfs6;Tfs7;Tfs8];
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 % KB outputs stagged files
@@ -597,12 +677,16 @@ t_st7 = [Tfs7(1,:);fvs;Tfs7(2:10,:)];
 s_st7 = [Sfs7(1,:);fvs;Sfs7(2:10,:)];
 p_st7 = [Pfs7(1,:);fvs;Pfs7(2:10,:)];
 
-%%% add NaN where instrument is missing
-Tstacked = stack_vars(t_st1,t_st2,t_st3,t_st4,t_st5,t_st6,t_st7);
-Sstacked = stack_vars(s_st1,s_st2,s_st3,s_st4,s_st5,s_st6,s_st7);
-Pstacked = stack_vars(p_st1,p_st2,p_st3,p_st4,p_st5,p_st6,p_st7);
+t_st8 = [Tfs8(1,:);fvs;Tfs8(2:10,:)];
+s_st8 = [Sfs8(1,:);fvs;Sfs8(2:10,:)];
+p_st8 = [Pfs8(1,:);fvs;Pfs8(2:10,:)];
 
-save([grdatdir outputfile_stacked '.mat'],...
+%%% add NaN where instrument is missing
+Tstacked = stack_vars(t_st1,t_st2,t_st3,t_st4,t_st5,t_st6,t_st7,t_st8);
+Sstacked = stack_vars(s_st1,s_st2,s_st3,s_st4,s_st5,s_st6,s_st7,s_st8);
+Pstacked = stack_vars(p_st1,p_st2,p_st3,p_st4,p_st5,p_st6,p_st7,p_st8);
+
+save([p_hydrogrid.grdatdir '\' outputfile_stacked '.mat'],...
     'Tstacked','Sstacked','Pstacked','JG','z_stacked')
 
 % order the matrices at every time step to avoid too many NaNs creeping in
@@ -632,9 +716,9 @@ for i = 1: length(P_sort(:,1))
     end
 end
 
-clear Pfs1 Pfs2 Pfs3 Pfs4 Pfs5 Pfs6 Pfs7
-clear Sfs1 Sfs2 Sfs3 Sfs4 Sfs5 Sfs6 Sfs7
-clear Tfs1 Tfs2 Tfs3 Tfs4 Tfs5 Tfs6 Tfs7
+clear Pfs1 Pfs2 Pfs3 Pfs4 Pfs5 Pfs6 Pfs7 Pfs8
+clear Sfs1 Sfs2 Sfs3 Sfs4 Sfs5 Sfs6 Sfs7 Sfs8
+clear Tfs1 Tfs2 Tfs3 Tfs4 Tfs5 Tfs6 Tfs7 Tfs8
  
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% 3. GRIDDING
@@ -666,11 +750,11 @@ if gridding == 2 % using climatological profiles
     outputfile = ['RTWB_merg_' TS_CLIMATOLOGY_TP ' ' TS_CLIMATOLOGY '_' lastyeardata ];
     if strcmp(TS_CLIMATOLOGY_TP,'annual')
         display('con_tprof0_annual')
-        [TGfs, SGfs] = con_tprof0_annual(Tfss, Sfss, Pfss, pgg', 0*ones(1, size(Tfss, 2)), int_step, TSclim, ...
+        [TGfs, SGfs] = con_tprof0_annual(Tfss, Sfss, Pfss, p_hydrogrid.pgg', 0*ones(1, size(Tfss, 2)), int_step, TSclim, ...
                                           TS_CLIMATOLOGY,TS_CLIMATOLOGY_NAME);
     elseif strcmp(TS_CLIMATOLOGY_TP,'seasonal')
         display('con_tprof0_monthly')
-        [TGfs, SGfs] = con_tprof0_monthly(Tfss, Sfss, Pfss, pgg', GTV(:,2), int_step, TSclim,TS_CLIMATOLOGY, ...
+        [TGfs, SGfs] = con_tprof0_monthly(Tfss, Sfss, Pfss, p_hydrogrid.pgg', GTV(:,2), int_step, TSclim,TS_CLIMATOLOGY, ...
                                           TS_CLIMATOLOGY_NAME );
     end
     
@@ -689,24 +773,24 @@ if gridding == 2 % using climatological profiles
 elseif gridding == 1 % linear interpolation   
     
     outputfile = ['RTWB_merg_linear_interp' '_'  lastyeardata ];
-    TGfs = nan(length(pgg),length(JG));
-    SGfs = nan(length(pgg),length(JG)); 
+    TGfs = nan(length(p_hydrogrid.pgg),length(JG));
+    SGfs = nan(length(p_hydrogrid.pgg),length(JG)); 
     for ijj=1:length(JG)
         itok = find(~isnan(Tfss(:,ijj)));
         isok = find(~isnan(Sfss(:,ijj)));
         if length(itok)>1
-            TGfs(:,ijj) = interp1(Pfss(itok,ijj),Tfss(itok,ijj),pgg) ; 
+            TGfs(:,ijj) = interp1(Pfss(itok,ijj),Tfss(itok,ijj),p_hydrogrid.pgg) ; 
         end
         if length(isok)>1
-            SGfs(:,ijj) = interp1(Pfss(isok,ijj),Sfss(isok,ijj),pgg) ;     
+            SGfs(:,ijj) = interp1(Pfss(isok,ijj),Sfss(isok,ijj),p_hydrogrid.pgg) ;     
         end
     end
        
     
 end 
 
-TGfs(pgg>max_depth,:)=NaN;
-SGfs(pgg>max_depth,:)=NaN;
+TGfs(p_hydrogrid.pgg>p_hydrogrid.max_depth,:)=NaN;
+SGfs(p_hydrogrid.pgg>p_hydrogrid.max_depth,:)=NaN;
 
 disp(['saving: ' outputfile '.mat'])
 % Alloacte variables into a structure
@@ -714,7 +798,7 @@ RTWB_merg.JG     = JG;
 RTWB_merg.Tfs    = Tfs;
 RTWB_merg.Sfs    = Sfs;
 RTWB_merg.Pfs    = Pfs;
-RTWB_merg.PGfs    = pgg';    
+RTWB_merg.PGfs    = p_hydrogrid.pgg';    
 RTWB_merg.TGfs   = TGfs;
 RTWB_merg.SGfs   = SGfs;
 
@@ -750,7 +834,7 @@ TG_west = NaN * ones(m,n); SG_west = NaN * ones(m,n);
 % So select a depth below which, interpoation happens
 
 idepth = depthminforhoriz_interp; % multiples of 20
-I = find(pgg == idepth);
+I = find(p_hydrogrid.pgg == idepth);
 
 % copy the top idepth into the new file
 % no temporal interpolation
@@ -773,7 +857,7 @@ TG_west([1:I-1],:)=TGfs([1:I-1],:);
 %     i = 11; j = 11; % PG(11) = 120;
 
 i = I; j = I;
-for i = I: length(pgg) % for each depth
+for i = I: length(p_hydrogrid.pgg) % for each depth
 
     % locate all non nan values in the despiked temperature
     it = find(~isnan(temp(i,:)));
@@ -817,39 +901,39 @@ plot(SGfs,TGfs,'r--')
 close all
 figure(1); clf
 subplot(3,1,1)
-contourf(JG , pgg, TGfs,8); axis ij
+contourf(JG , p_hydrogrid.pgg, TGfs,8); axis ij
 datetick; ylabel('TEMPERATURE')
 title('RTWB BEFORE DESPIKING AND INTEROLATION')
 subplot(3,1,2)
-contourf(JG , pgg, temp,8); axis ij
+contourf(JG , p_hydrogrid.pgg, temp,8); axis ij
 datetick; ylabel('TEMPERATURE');
 title('AFTER DESPIKING')
 subplot(3,1,3)
-contourf(JG , pgg, TG_west,8); axis ij
+contourf(JG , p_hydrogrid.pgg, TG_west,8); axis ij
 datetick; ylabel('TEMPERATURE')
 title('AFTER DESPIKING AND INTERPOLATION')
 
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)
-print('-dpng',[grdatdir outputfile '_temperature'])
+print('-dpng',[p_hydrogrid.grdatdir outputfile '_temperature'])
 
 figure(2);clf
 subplot(3,1,1)
-contourf(JG , pgg, SGfs,8); axis ij
+contourf(JG , p_hydrogrid.pgg, SGfs,8); axis ij
 caxis([min(SGfs(:)) max(SGfs(:))])
 datetick; ylabel('SALINITY')
 title('RTWB BEFORE DESPIKING AND INTEROLATION')
 subplot(3,1,2)
-contourf(JG , pgg, salinity,8); axis ij
+contourf(JG , p_hydrogrid.pgg, salinity,8); axis ij
 caxis([min(SGfs(:)) max(SGfs(:))])
 datetick; ylabel('SALINITY')
 title('AFTER DESPIKING')
 subplot(3,1,3)
-contourf(JG , pgg, SG_west,8); axis ij
+contourf(JG , p_hydrogrid.pgg, SG_west,8); axis ij
 caxis([min(SGfs(:)) max(SGfs(:))])
 datetick; ylabel('SALINITY')
 title('AFTER DESPIKING AND INTERPOLATION')
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir outputfile '_salinity'])
+print('-dpng',[p_hydrogrid.grdatdir outputfile '_salinity'])
 
 
 PDENGfs = gsw_rho(SGfs,TGfs,0);
@@ -857,23 +941,23 @@ pden = gsw_rho(salinity,temp,0);
 PDENG_west = gsw_rho(SG_west,TG_west,0);   
 figure(3);clf
 subplot(3,1,1)
-contourf(JG , pgg, PDENGfs,10); axis ij
+contourf(JG , p_hydrogrid.pgg, PDENGfs,10); axis ij
 caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('RTWB BEFORE DESPIKING AND INTEROLATION')
 subplot(3,1,2)
-contourf(JG , pgg, pden,10); axis ij
+contourf(JG , p_hydrogrid.pgg, pden,10); axis ij
   caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('AFTER DESPIKING')
 subplot(3,1,3)
-contourf(JG , pgg,PDENG_west,10); axis ij
+contourf(JG , p_hydrogrid.pgg,PDENG_west,10); axis ij
   caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('AFTER DESPIKING AND INTERPOLATION')
 
  set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir outputfile '_potdens'])
+print('-dpng',[p_hydrogrid.grdatdir outputfile '_potdens'])
 
 %  MAKE MERGED DAT ONLY FIGURE 
 
@@ -882,7 +966,7 @@ figure;
 ax(1)=subplot(2,1,1)
 
 x=JG;
-y=pgg;
+y=p_hydrogrid.pgg;
 z=TG_west;
 [c,h]=contourf(x,y,z,100,'LineColor','none');
 caxis([ceil(min(min(TG_west))) floor(max(max(TG_west)))]);
@@ -907,7 +991,7 @@ colormap(ax(1),cmap);
 % SALINITY
 ax(2)=subplot(2,1,2)
 x=JG;
-y=pgg;
+y=p_hydrogrid.pgg;
 z=SG_west;
 [cc,hh]=contourf(x,y,z,[35:0.1:35.8],'LineColor','none');
 C = colorbar;
@@ -918,7 +1002,7 @@ caxis([35 35.8]);
 C.Ticks=[35:0.1:35.8];
 C.TickLength=0.03;
 hold on
-[c,h]=contour(JG , pgg, SGfs,[35 35.2 35.4 35.6 35.8],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, SGfs,[35 35.2 35.4 35.6 35.8],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 xlabel(gca,'Year');
 ylabel(gca,'Pressure (m)');
@@ -933,7 +1017,7 @@ title('Rockall Trough Western Boundary Gridded Salinity')
 width=35; height=20; FS=12; FN='Arial';
 set(gca,'fontsize', FS, 'FontName',FN);
 set(gcf,'units','centimeters','position',[5 5 width height])
-print('-dpng',[grdatdir outputfile])
+print('-dpng',[p_hydrogrid.grdatdir outputfile])
 
 %% Duplicate values to the surface 
 % Originally writen by Neil Fraser for volume transport code, but moved upstream 
@@ -977,11 +1061,11 @@ RTWB_merg.comment{7,1}= 'SGfs -- salinity interpolated onto the pressure grid (P
 RTWB_merg.comment{8,1}= 'TGfs2 -- temperature interpolated onto the time grid (JG) after despiking';  
 RTWB_merg.comment{9,1}= 'SGfs2 -- salinity interpolated onto the time grid (JG) after despiking';  
 
-save([grdatdir outputfile],'RTWB_merg');
+save([p_hydrogrid.grdatdir '\' outputfile],'RTWB_merg');
  
 %% functions
-function Ustacked = stack_vars(U1,U2,U3,U4,U5,U6,U7)
-    Ustacked = cat(3,U1,U2,U3,U4,U5,U6,U7);
+function Ustacked = stack_vars(U1,U2,U3,U4,U5,U6,U7,U8)
+    Ustacked = cat(3,U1,U2,U3,U4,U5,U6,U7,U8);
     Ustacked = sum(Ustacked,3,'omitnan');
     Ustacked(Ustacked==0)=NaN;
 end

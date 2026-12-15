@@ -54,21 +54,20 @@ for no = 1:length(fn)
 end
 
 % 5.MERGE INITIALISATION
-% gridding                = 1  ;  % 1: linear, 2: using climatological profiles
+gridding                = 1  ;  % 1: linear, 2: using climatological profiles
 % bathy                   = false ;  % turns on/off the bathy charts. off = flase
-% mc_check_plot           = true; %false ;  % turns on/off the microcat check plots. off =false
+mc_check_plot           = true; %false ;  % turns on/off the microcat check plots. off =false
 
 jg_start                = datenum(2014,07,01,00,00,00);
 jg_end                  = datenum(MOORPROC_G.YEAR,09,31,00,00,00); %***
-% jg_start_str = datestr(jg_start,'YYYYmm');
-% jg_end_str = datestr(jg_end,'YYYYmm');
-% lastyeardata            = num2str(MOORPROC_G.YEAR-2);
-% 
-% JG                      = jg_start: 0.5: jg_end; % full time series using 2 samples per day
-% depthminforhoriz_interp = 0; % in case no data are available at a specific time, % multiples of 20
+jg_start_str = datestr(jg_start,'YYYYmm');
+jg_end_str = datestr(jg_end,'YYYYmm');
+lastyeardata            = num2str(MOORPROC_G.YEAR-2);
+JG                      = jg_start: 0.5: jg_end; % full time series using 2 samples per day
+depthminforhoriz_interp = 0; % in case no data are available at a specific time, % multiples of 20
 % % (e.g.: mooring turn around, knock-down of the mooring head) don't interpolate on a time basis for level above 40 m
 % 
-% data_version = 'v0';
+data_version = 'v0';
 
 % MOORING FILE NAMES
 % UPDATE NEW MOORING FILES HERE

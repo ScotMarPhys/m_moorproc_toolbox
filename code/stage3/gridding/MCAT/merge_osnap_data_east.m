@@ -32,7 +32,8 @@
 % * Sept 2013 - added in name of cliamtology (e.g. hbase or argo)
 % * Jan 2017 - Adapted for OSNAP mooring (by L. Houpert)
 
-data_version = 'v0';
+% data_version = 'v0';
+% mc_check_plot = 1;
 
 if exist('moor','var')
 else
@@ -43,6 +44,7 @@ else
     moor{5} = 'rteb_osnap_05_2018';
     moor{6} = 'rteb_osnap_06_2020';
     moor{7} = 'rteb_osnap_07_2022';
+    moor{8} = 'rteb_osnap_07_2022';
 end
 
 col         = {'r','b','m','c','g','y','r--','b--','m--','c--','g--','y--','r:',...
@@ -51,8 +53,8 @@ col         = {'r','b','m','c','g','y','r--','b--','m--','c--','g--','y--','r:',
 [~,idx]=unique(cell2mat(moor),'rows');
 moor =  moor(idx,:);
 
-jg_start_str = datestr(jg_start,'yyyymm');
-jg_end_str = datestr(jg_end,'yyyymm');
+%jg_start_str = datestr(jg_start,'yyyymm');
+% jg_end_str = datestr(jg_end,'yyyymm');
 
 boundarydir = [p_hydrogrid.grdatdir '/DAT/'];
 
@@ -98,7 +100,7 @@ S1 = zeros(length(sn1), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn1)
     
-    infile = [p_hydrogrid.hydrodir, mooring1{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring1{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -170,7 +172,7 @@ S2 = zeros(length(sn2), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn2)
     
-    infile = [p_hydrogrid.hydrodir, mooring2{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\', mooring2{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -242,7 +244,7 @@ S3 = zeros(length(sn3), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn3)
     
-    infile = [p_hydrogrid.hydrodir, mooring3{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\',  mooring3{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -304,7 +306,7 @@ S4 = zeros(length(sn4), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn4)
     
-    infile = [p_hydrogrid.hydrodir, mooring4{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\',  mooring4{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -369,7 +371,7 @@ S5 = zeros(length(sn5), length(JG));
 i = 1; j = 1;
 for i = 1: length(sn5)
     
-    infile = [p_hydrogrid.hydrodir, mooring5{i,:}, '_grid.mat'];
+    infile = [p_hydrogrid.hydrodir, '\',  mooring5{i,:}, '_grid.mat'];
     load(infile);
     jdnew = datenum(gregorian(jd));    
     sampling_rate = round(1./median(diff(jd_grid))); %nominal sampling rate [per day]
@@ -431,7 +433,7 @@ P6 = zeros(length(sn6), length(JG));
 S6 = zeros(length(sn6), length(JG));
 
 i = 1; j = 1;    
-infile = [p_hydrogrid.hydrodir, mooring6{i,:}, '_grid.mat'];
+infile = [p_hydrogrid.hydrodir, '\',  mooring6{i,:}, '_grid.mat'];
 load(infile);
 
 for i = 1: length(sn6)
@@ -495,7 +497,7 @@ P7 = zeros(length(sn7), length(JG));
 S7 = zeros(length(sn7), length(JG));
 
 i = 1; j = 1;    
-infile = [p_hydrogrid.hydrodir, mooring7{i,:}, '_grid.mat'];
+infile = [p_hydrogrid.hydrodir, '\',  mooring7{i,:}, '_grid.mat'];
 load(infile);
 
 for i = 1: length(sn7)
@@ -544,7 +546,7 @@ end
 
 % OSNAP 8 (DY181 --> DY214)
 disp('---------  OSNAP 8 (DY181 --> DY214) ---------')
-fileID7 = fopen([boundarydir, moor{8}, '.dat']);
+fileID8 = fopen([boundarydir, moor{8}, '.dat']);
 delimiter = {'\t',' '};
 startRow = 6;
 formatSpec = '%s%f%f%f%f%*s%*s%[^\n\r]';
@@ -562,7 +564,7 @@ P8 = zeros(length(sn8), length(JG));
 S8 = zeros(length(sn8), length(JG));
 
 i = 1; j = 1;    
-infile = [p_hydrogrid.hydrodir, mooring8{i,:}, '_grid.mat'];
+infile = [p_hydrogrid.hydrodir, '\',  mooring8{i,:}, '_grid.mat'];
 load(infile);
 
 for i = 1: length(sn8)
@@ -656,8 +658,8 @@ datetick
 title('SALINITY')
     
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)
-if ~exist([grdatdir 'otherfigure' filesep],'dir');mkdir([grdatdir 'otherfigure' filesep]);end
-print('-dpng',[grdatdir 'otherfigure' filesep  'RTEBmerged_beforegrid_check1'])
+if ~exist([p_hydrogrid.grdatdir 'otherfigure' filesep],'dir');mkdir([p_hydrogrid.grdatdir 'otherfigure' filesep]);end
+print('-dpng',[p_hydrogrid.grdatdir 'otherfigure' filesep  'RTEBmerged_beforegrid_check1'])
 
 figure(10)   %  graph of the data to show that it is all there!
 clf;
@@ -690,12 +692,12 @@ datetick
 title('POT. DENS')   
 
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir 'otherfigure' filesep  'RTEBmerged_beforegrid_check2'])
+print('-dpng',[p_hydrogrid.grdatdir 'otherfigure' filesep  'RTEBmerged_beforegrid_check2'])
 
 % all the matrices for the deployments stacked together
-Pfs     = [Pfs1;Pfs2;Pfs3;Pfs4;Pfs5;Pfs6;Pfs7];
-Sfs     = [Sfs1;Sfs2;Sfs3;Sfs4;Sfs5;Sfs6;Sfs7];
-Tfs     = [Tfs1;Tfs2;Tfs3;Tfs4;Tfs5;Tfs6;Tfs7];
+Pfs     = [Pfs1;Pfs2;Pfs3;Pfs4;Pfs5;Pfs6;Pfs7;Pfs8];
+Sfs     = [Sfs1;Sfs2;Sfs3;Sfs4;Sfs5;Sfs6;Sfs7;Sfs8];
+Tfs     = [Tfs1;Tfs2;Tfs3;Tfs4;Tfs5;Tfs6;Tfs7;Tfs8];
 
 %% %%%%%%%%%%%%%%%%%%%%%%%%%
 % KB outputs stagged files
@@ -731,12 +733,16 @@ t_st7 = [Tfs7(1,:);fvs;Tfs7(2:11,:)];
 s_st7 = [Sfs7(1,:);fvs;Sfs7(2:11,:)];
 p_st7 = [Pfs7(1,:);fvs;Pfs7(2:11,:)];
 
-%%% add NaN where instrument is missing
-Tstacked = stack_vars(t_st1,t_st2,t_st3,t_st4,t_st5,t_st6,t_st7);
-Sstacked = stack_vars(s_st1,s_st2,s_st3,s_st4,s_st5,s_st6,s_st7);
-Pstacked = stack_vars(p_st1,p_st2,p_st3,p_st4,p_st5,p_st6,p_st7);
+t_st8 = [Tfs8(1,:);fvs;Tfs8(2,:);Tfs8(4:6,:);fvs;Tfs8(7:11,:)]; % Note excluding instrument 3 (200 m) for now.
+s_st8 = [Sfs8(1,:);fvs;Sfs8(2,:);Sfs8(4:6,:);fvs;Sfs8(7:11,:)];
+p_st8 = [Pfs8(1,:);fvs;Pfs8(2,:);Pfs8(4:6,:);fvs;Pfs8(7:11,:)];
 
-save([grdatdir outputfile_stacked '.mat'],...
+%%% add NaN where instrument is missing
+Tstacked = stack_vars(t_st1,t_st2,t_st3,t_st4,t_st5,t_st6,t_st7,t_st8);
+Sstacked = stack_vars(s_st1,s_st2,s_st3,s_st4,s_st5,s_st6,s_st7,s_st8);
+Pstacked = stack_vars(p_st1,p_st2,p_st3,p_st4,p_st5,p_st6,p_st7,p_st8);
+
+save([p_hydrogrid.grdatdir '\' outputfile_stacked '.mat'],...
     'Tstacked','Sstacked','Pstacked','JG','z_stacked')
 
 %% order the matrices at every time step to avoid too many NaNs creeping in
@@ -788,36 +794,36 @@ if gridding == 2 % using climatological profiles
     outputfile = ['RTEB_merg_' TS_CLIMATOLOGY_TP ' ' TS_CLIMATOLOGY '_' lastyeardata ];
     if strcmp(TS_CLIMATOLOGY_TP,'annual')
         disp('con_tprof0_annual')
-        [TGfs, SGfs] = con_tprof0_annual(Tfss, Sfss, Pfss, pgg', 0*ones(1, size(Tfss, 2)), int_step, TSclim, ...
+        [TGfs, SGfs] = con_tprof0_annual(Tfss, Sfss, Pfss, p_hydrogrid.pgg', 0*ones(1, size(Tfss, 2)), int_step, TSclim, ...
                                           TS_CLIMATOLOGY,TS_CLIMATOLOGY_NAME);
     elseif strcmp(TS_CLIMATOLOGY_TP,'seasonal')
         disp('con_tprof0_monthly')
-        [TGfs, SGfs] = con_tprof0_monthly(Tfss, Sfss, Pfss, pgg', GTV(:,2), int_step, TSclim,TS_CLIMATOLOGY, ...
+        [TGfs, SGfs] = con_tprof0_monthly(Tfss, Sfss, Pfss, p_hydrogrid.pgg', GTV(:,2), int_step, TSclim,TS_CLIMATOLOGY, ...
                                           TS_CLIMATOLOGY_NAME );
     end
    
 elseif gridding == 1 % linear interpolation   
 
 outputfile = ['RTEB_merg_linear_interp' '_' lastyeardata ];
-TGfs = nan(length(pgg),length(JG));
-SGfs = nan(length(pgg),length(JG)); 
+TGfs = nan(length(p_hydrogrid.pgg),length(JG));
+SGfs = nan(length(p_hydrogrid.pgg),length(JG)); 
 for ijj=1:length(JG)
     itok = find(~isnan(Tfss(:,ijj)));
     isok = find(~isnan(Sfss(:,ijj)));
     if length(itok)>1
-        TGfs(:,ijj) = interp1(Pfss(itok,ijj),Tfss(itok,ijj),pgg) ; 
+        TGfs(:,ijj) = interp1(Pfss(itok,ijj),Tfss(itok,ijj),p_hydrogrid.pgg) ; 
     end
     if length(isok)>1
-        SGfs(:,ijj) = interp1(Pfss(isok,ijj),Sfss(isok,ijj),pgg) ;     
+        SGfs(:,ijj) = interp1(Pfss(isok,ijj),Sfss(isok,ijj),p_hydrogrid.pgg) ;     
     end
 end
 end 
 
 %% Apply correction for 2017 data to EB mooring
-[wbfile,path] = uigetfile(grdatdir,'Select most recent version of WB merged') % select the most recent processing of the WB data
-[Tfs,Sfs,Pfs,TGfs,SGfs] = extrap_missing_data(path,wbfile,Tfs,Sfs,Pfs,TGfs,SGfs,JG,pgg);
-TGfs(pgg>max_depth,:)=NaN;
-SGfs(pgg>max_depth,:)=NaN;
+[wbfile,path] = uigetfile(p_hydrogrid.grdatdir,'Select most recent version of WB merged') % select the most recent processing of the WB data
+[Tfs,Sfs,Pfs,TGfs,SGfs] = extrap_missing_data(path,wbfile,Tfs,Sfs,Pfs,TGfs,SGfs,JG,p_hydrogrid.pgg);
+TGfs(p_hydrogrid.pgg>p_hydrogrid.max_depth,:)=NaN;
+SGfs(p_hydrogrid.pgg>p_hydrogrid.max_depth,:)=NaN;
 %% Save data
 
 disp(['saving: ' outputfile '.mat']);
@@ -826,7 +832,7 @@ RTEB_merg.JG     = JG;
 RTEB_merg.Tfs    = Tfs;
 RTEB_merg.Sfs    = Sfs;
 RTEB_merg.Pfs    = Pfs;
-RTEB_merg.PGfs    = pgg';    
+RTEB_merg.PGfs    = p_hydrogrid.pgg';    
 RTEB_merg.TGfs   = TGfs;
 RTEB_merg.SGfs   = SGfs;
 if gridding == 2 % using climatological profiles    
@@ -848,7 +854,7 @@ for i = 1 : length(TGfs(:,1))   % loop through each depth level
             std_win*nanstd(TGfs(i,:))],stddy_tol,[nloop],'y',NaN);
         [salinity(i,:),dx,ndx] = ddspike(SGfs(i,:),[-std_win*nanstd(SGfs(i,:)),...
             std_win*nanstd(SGfs(i,:))],stddy_tol,[nloop],'y',NaN);
-    end
+end
     
 [m,n] = size(TGfs);
 TG_east = NaN * ones(m,n); SG_east = NaN * ones(m,n);
@@ -859,7 +865,7 @@ TG_east = NaN * ones(m,n); SG_east = NaN * ones(m,n);
 % So select a depth below which, interpoation happens
 
 idepth = depthminforhoriz_interp; % multiples of 20
-I = find(pgg == idepth);
+I = find(p_hydrogrid.pgg == idepth);
 
 % copy the top idepth into the new file
 % no temporal interpolation
@@ -882,40 +888,112 @@ TG_east([1:I-1],:)=TGfs([1:I-1],:);
 % only over the data gaps it they are not too long (less than one month I guess?) 
 % as e.g. described here: https://de.mathworks.com/matlabcentral/answers/87165-how-to-i-interpolate-only-if-5-or-less-missing-data-next-to-each-other
 
-dt = 0.5 ;  %resolution, e.g. 0.5 for 12-hourly data
-threshold = 30/dt; % (max length for data gap = 30 days) can be shorter or longer
+% dt = 0.5 ;  %resolution, e.g. 0.5 for 12-hourly data
+% threshold = 30/dt; % (max length for data gap = 30 days) can be shorter or longer
+% 
+% for i = I: length(p_hydrogrid.pgg) % for each depth
+% 
+%     % locate all non nan values in the despiked temperature
+%     it = find(~isnan(temp(i,:)));
+%     if length(it) < 2
+%         continue
+%     end
+% 
+%     % locate all non nan values in the despiked salinity
+%     is = find(~isnan(salinity(i,:)));
+%     % interpolate in time over the missing data
+%     SG_east(i,:) = interp1(JG(is), salinity(i, is), JG);
+%     % interpolate in time over the missing data
+%     TG_east(i,:) = interp1(JG(it), temp(i, it), JG);
+% 
+%     % set gaps longer then the threshold value to NaN again
+%     index = isnan(temp(i,:));
+%     [b,n]=RunLength(index) 
+%     longRun = RunLength(b & (n>threshold), n);
+%     TG_east(I,longRun) = NaN;
+% 
+%     index = isnan(salinity (i,:));
+%     [b,n]=RunLength(index)
+%     longRun = RunLength(b & (n>threshold), n);
+%     SG_east (I,longRun) = NaN;
+% 
+%     %j = j + 1;
+% end
 
-for i = I: length(pgg) % for each depth
+%% SJ 12/26: re-written to remove RunLength funciton as it has intermittent installation issues
+dt = 0.5;               % Temporal resolution (days), e.g. 0.5 = 12-hourly
+threshold = 30/dt;      % Maximum gap length (30 days)
 
-    % locate all non nan values in the despiked temperature
+for i = I:length(p_hydrogrid.pgg)  % Loop over depths
+
+    % Find non-NaN temperature values
     it = find(~isnan(temp(i,:)));
+
     if length(it) < 2
         continue
     end
 
-    % locate all non nan values in the despiked salinity
+    % Find non-NaN salinity values
     is = find(~isnan(salinity(i,:)));
-    % interpolate in time over the missing data
-    SG_east(i,:) = interp1(JG(is), salinity(i, is), JG);
-    % interpolate in time over the missing data
-    TG_east(i,:) = interp1(JG(it), temp(i, it), JG);
+
+    % Interpolate temperature and salinity in time
+    TG_east(i,:) = interp1(JG(it), temp(i,it), JG);
     
-    % set gaps longer then the threshold value to NaN again
+    if length(is) >= 2
+        SG_east(i,:) = interp1(JG(is), salinity(i,is), JG);
+    end
+
+    %% Identify long gaps in temperature
+
     index = isnan(temp(i,:));
-    [b,n]=RunLength(index)
-    longRun = RunLength(b & (n>threshold), n);
-    TG_east(I,longRun) = NaN;
 
-    index = isnan(salinity (i,:));
-    [b,n]=RunLength(index)
-    longRun = RunLength(b & (n>threshold), n);
-    SG_east (I,longRun) = NaN;
+    % Find start and end indices of consecutive NaN sequences
+    d = diff([false, index, false]);
 
-    %j = j + 1;
+    gapStart = find(d == 1);
+    gapEnd   = find(d == -1) - 1;
+
+    % Calculate length of each gap
+    gapLength = gapEnd - gapStart + 1;
+
+    % Identify gaps exceeding threshold
+    longGaps = find(gapLength > threshold);
+
+    % Restore NaNs in long gaps
+    for j = longGaps
+        TG_east(i, gapStart(j):gapEnd(j)) = NaN;
+    end
+
+    %% Identify long gaps in salinity
+
+    index = isnan(salinity(i,:));
+
+    % Find start and end indices of consecutive NaN sequences
+    d = diff([false, index, false]);
+
+    gapStart = find(d == 1);
+    gapEnd   = find(d == -1) - 1;
+
+    % Calculate length of each gap
+    gapLength = gapEnd - gapStart + 1;
+
+    % Identify gaps exceeding threshold
+    longGaps = find(gapLength > threshold);
+
+    % Restore NaNs in long gaps
+    for j = longGaps
+        SG_east(i, gapStart(j):gapEnd(j)) = NaN;
+    end
+
 end
+
+
+
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % i = I; j = I;
-% for i = I: length(pgg) % for each depth
+% for i = I: length(p_hydrogrid.pgg) % for each depth
 % 
 %     % locate all non nan values in the despiked temperature
 %     it = find(~isnan(temp(i,:)));
@@ -942,10 +1020,10 @@ for i = 1:length(JG);
     it = find(~isnan(TGfs(:,i)),1,'first');
     is = find(~isnan(SGfs(:,i)),1,'first');
     
-    if pgg(it)<=500
+    if p_hydrogrid.pgg(it)<=500
     TG_east(1:it-1,i)=nan;
     end
-    if pgg(is)<=500
+    if p_hydrogrid.pgg(is)<=500
     SG_east(1:is-1,i)=nan;
     end
 end
@@ -985,8 +1063,8 @@ RTEB_merg.SGfs2= SG_east;
 %% FILL MISSING VALUES, incase of any missing values created by
 % depthminforhoriz_interp below real values
 for ii=1:length(JG)
-    RTEB_merg.TGfs2(:,ii)=fillmissing(RTEB_merg.TGfs2(:,ii),'linear','EndValues','none')
-    RTEB_merg.SGfs2(:,ii)=fillmissing(RTEB_merg.SGfs2(:,ii),'linear','EndValues','none')
+    RTEB_merg.TGfs2(:,ii)=fillmissing(RTEB_merg.TGfs2(:,ii),'linear','EndValues','none');
+    RTEB_merg.SGfs2(:,ii)=fillmissing(RTEB_merg.SGfs2(:,ii),'linear','EndValues','none');
 end
 
 
@@ -1002,16 +1080,16 @@ RTEB_merg.comment{7,1}= 'SGfs -- ABSOLUTE SALINITY interpolated onto the pressur
 RTEB_merg.comment{8,1}= 'TGfs2 -- CONSERVATIVE TEMPERATURE interpolated onto the time grid (JG) after despiking';  
 RTEB_merg.comment{9,1}= 'SGfs2 -- ABSOLUTE SALINITY interpolated onto the time grid (JG) after despiking';  
 
-save([grdatdir outputfile],'RTEB_merg');
+save([p_hydrogrid.grdatdir '\' outputfile],'RTEB_merg');
 %  6. PLOTTING THE GRIDDED AND MERGED PROFILES 
 % 
 
 close all
 figure(1); clf
 subplot(3,1,1)
-contourf(JG , pgg, TGfs,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, TGfs,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, TGfs,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, TGfs,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick('x'); 
@@ -1025,9 +1103,9 @@ C.Ticks=[floor(min(min(TGfs))):1:ceil(max(max(TGfs)))];
 C.TickLength=0.05;
 
 subplot(3,1,2)
-contourf(JG , pgg, temp,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, temp,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, temp,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25);
+[c,h]=contour(JG , p_hydrogrid.pgg, temp,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25);
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick; 
@@ -1041,9 +1119,9 @@ C.Ticks=[floor(min(min(temp))):1:ceil(max(max(temp)))];
 C.TickLength=0.05;
 
 subplot(3,1,3)
-contourf(JG , pgg, TG_east,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, TG_east,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, TG_east,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, TG_east,[2 4 6 8 10 12 14],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick; ylabel('Pressure')
@@ -1056,13 +1134,13 @@ C.Ticks=[floor(min(min(TG_east))):1:ceil(max(max(TG_east)))];
 C.TickLength=0.05;
 
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)
-print('-dpng',[grdatdir outputfile '_temperature'])
+print('-dpng',[p_hydrogrid.grdatdir '\' outputfile '_temperature'])
 
 figure(2);clf
 subplot(3,1,1)
-contourf(JG , pgg, SGfs,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, SGfs,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, SGfs,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, SGfs,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick('x'); 
@@ -1076,9 +1154,9 @@ C.Ticks=[round(min(min(SGfs)),1):0.1:round(max(max(SGfs)),1)];
 C.TickLength=0.03;
 
 subplot(3,1,2)
-contourf(JG , pgg, salinity,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, salinity,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, salinity,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, salinity,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick; ylabel('Pressure')
@@ -1091,9 +1169,9 @@ C.Ticks=[round(min(min(salinity)),1):0.1:round(max(max(salinity)),1)];
 C.TickLength=0.03;
 
 subplot(3,1,3)
-contourf(JG , pgg, SG_east,28,'LineColor','none'); 
+contourf(JG , p_hydrogrid.pgg, SG_east,28,'LineColor','none'); 
 hold on
-[c,h]=contour(JG , pgg, SG_east,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
+[c,h]=contour(JG , p_hydrogrid.pgg, SG_east,[35 35.2 35.4 35.6],'LineColor','k','LineWidth',0.25); 
 clabel(c,h,'LabelSpacing',500,'Color','w')
 axis ij
 datetick; ylabel('Pressure')
@@ -1106,7 +1184,7 @@ C.Ticks=[round(min(min(SG_east)),1):0.1:round(max(max(SG_east)),1)];
 C.TickLength=0.03;
 
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir outputfile '_salinity'])
+print('-dpng',[p_hydrogrid.grdatdir '\' outputfile '_salinity'])
 %%
 PDENGfs = gsw_rho(SGfs,TGfs,0);
 pden = gsw_rho(salinity,temp,0);   
@@ -1114,29 +1192,29 @@ PDENG_east = gsw_rho(SG_east,TG_east,0);
 
 figure(3);clf
 subplot(3,1,1)
-contourf(JG , pgg, PDENGfs,10); axis ij
+contourf(JG , p_hydrogrid.pgg, PDENGfs,10); axis ij
 caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('RTEB BEFORE DESPIKING AND INTEROLATION')
 
 subplot(3,1,2)
-contourf(JG , pgg, pden,10); axis ij
+contourf(JG , p_hydrogrid.pgg, pden,10); axis ij
 caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('AFTER DESPIKING')
 subplot(3,1,3)
-contourf(JG , pgg,PDENG_east,10); axis ij
+contourf(JG , p_hydrogrid.pgg,PDENG_east,10); axis ij
 caxis([min(PDENGfs(:)) max(PDENGfs(:))])
 datetick; ylabel('POT. DENS.')
 title('AFTER DESPIKING AND INTERPOLATION')
 set(gcf,'PaperUnits','centimeters','PaperPosition',[0 0 16 12]*1.5)   
-print('-dpng',[grdatdir outputfile '_potdens'])
+print('-dpng',[p_hydrogrid.grdatdir '\' outputfile '_potdens'])
     
 
  
 %% functions
-function Ustacked = stack_vars(U1,U2,U3,U4,U5,U6,U7)
-    Ustacked = cat(3,U1,U2,U3,U4,U5,U6,U7);
+function Ustacked = stack_vars(U1,U2,U3,U4,U5,U6,U7,U8)
+    Ustacked = cat(3,U1,U2,U3,U4,U5,U6,U7,U8);
     Ustacked = sum(Ustacked,3,'omitnan');
     Ustacked(Ustacked==0)=NaN;
 end
