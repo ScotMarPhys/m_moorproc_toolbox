@@ -109,7 +109,18 @@ switch pd.ctdformat
                 ctd = rmfield(ctd,'time');
             otherwise
                 if MOORPROC_G.YEAR>=2024
-                    [ctd, h] = mload(pd.ctd1hz_file,'time','press','temp','cond',' ','q');
+                    % [ctd, h] =
+                    % mload(pd.ctd1hz_file,'time','press','temp','cond','
+                    % ','q'); % Ignores sensor preference!
+                    if sensorselec==1
+                        [ctd, h]=mload(pd.ctd1hz_file,'time','press','temp1','cond1',' ','q');
+                        ctd.cond = ctd.cond1;
+                        ctd.temp = ctd.temp1;
+                    elseif sensorselec == 2
+                        [ctd, h]=mload(pd.ctd1hz_file,'time','press','temp2','cond2',' ','q');
+                        ctd.cond = ctd.cond2;
+                        ctd.temp = ctd.temp2;
+                    end
                     ctd.datnum = m_commontime(ctd, 'time', h, 'datenum');
                     ctd = rmfield(ctd,'time');
                 else
