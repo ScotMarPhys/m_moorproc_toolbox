@@ -70,6 +70,8 @@ outputfile_stacked = ['Hydro_rteb_stacked_' jg_start_str '_' jg_end_str,...
 
 disp('---------  OSNAP 1 (KN221 --> PE399) ---------')
 fileID1 = fopen([boundarydir, moor{1}, '.dat']);
+%fileID1 = fopen([moor{1}, '.dat']); % SJ: test; it can be opened if
+%located in stage3/gridding/MCAT, but not sure it belongs there...
 delimiter = {'\t',' '};
 startRow = 6;
 % % Format string for each line of text:
