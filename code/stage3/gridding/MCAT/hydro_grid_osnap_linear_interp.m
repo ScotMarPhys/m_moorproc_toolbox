@@ -38,9 +38,17 @@ stop  = [end_date' end_time(1)+end_time(2)/60];
 % else
    
 
+% SJ 12/26:  Added few lines below to identify the .microcat files (helpfully named by their order on the mooring rather than instrument ID) for
+% gridding and exclude ODOs.  Somehow this has been lost from previous
+% versions of the code.
+mc_index = find(id_info > 330 & id_info < 340); % this gives the count of microcats AND ODOS etc (want to exclude the latter from gridding)
+sn_mcs = sn_info(mc_index);
+id_mcs = id_info(mc_index);
+mc_total_count = 1:length(mc_index); % NOTE will fail if .microcat file count has gaps; you'll have to code a more robust file read
+mc_subind = find(id_mcs == 337); % this is the bit that excludes ODOS if they're amongst the .microcat files
+mc_ind = mc_total_count(mc_subind);
 
-  mc_index = find(id_info > 330 & id_info < 340);
-  mc_ind = 1:length(mc_index); 
+ 
     mc_path = [mooringpath,':',moor,':microcat:[',num2str(mc_ind),']'];
     % mc_path = [mooringpath,'/',moor,'/microcat/[',num2str(mc_ind'),']'];  
     [yy_mc,mm,dd,hh,t,c,p,sn_mc,depth_mc] = ...

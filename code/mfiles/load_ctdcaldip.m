@@ -106,6 +106,8 @@ switch pd.ctdformat
                 ctd.datnum=datenum(h.data_time_origin)+ctd.time/86400;
                 ctd = rmfield(ctd,'time');
             otherwise
+                %load mstar .nc data without knowing in advance how data
+                %time origin/units are specified
                 varsload = {'time','press','temp','cond'};
                 for vno = 1:length(varsload)
                     dat = ncread(pd.ctd1hz_file,varsload{vno});
