@@ -1,4 +1,4 @@
-function [ctd, varargout] = load_ctdcaldip(pd, cast, sensorselec, cnv_time_correction,jd_mdn)
+function [ctd, varargout] = load_ctdcaldip(pd, cast, sensorselect, cnv_time_correction,jd_mdn)
 %
 % ctd = load_ctddata(pd, cast, sensorselect);
 % [ctd, bottle] = load_ctddata(pd, cast, sensorselect);
@@ -102,11 +102,11 @@ switch pd.ctdformat
             otherwise
                 %load mstar .nc data without knowing in advance how data
                 %time origin/units are specified
-                dat = ncread(pd.ctd1hzfile, 'press');
+                dat = ncread(pd.ctd1hz_file, 'press');
                 ctd.press = dat(:);
-                dat = ncread(pd.ctd1hzfile, ['temp' sensorstr]);
+                dat = ncread(pd.ctd1hz_file, ['temp' sensorstr]);
                 ctd.temp = dat(:);
-                dat = ncread(pd.ctd1hzfile, ['cond' sensorstr]);
+                dat = ncread(pd.ctd1hz_file, ['cond' sensorstr]);
                 ctd.cond = dat(:);
                 %figure out data time origin and use to get datenum time
                 ncid = netcdf.open(pd.ctd1hz_file);
@@ -122,7 +122,7 @@ switch pd.ctdformat
                 if isempty(dto)
                     dto = datevec(replace(ncreadatt(pd.ctd1hz_file,'time','units'),'seconds since ',''));
                 end
-                dat = ncread(pd.ctd1hzfile, 'time');
+                dat = ncread(pd.ctd1hz_file, 'time');
                 ctd.datnum = dat(:)/86400 + datenum(dto);
         end
 

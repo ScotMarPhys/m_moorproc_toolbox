@@ -365,7 +365,7 @@ if ~isempty(pproblem)
         xlabel('pressure [dbar]')
         ylabel('cond. dev. [mS/cm]')
         xlim(calp.p_interval)
-        num_legend(instr(pproblem),'''best''',5)
+        num_legend(instr(pproblem),'best',5)
         grid on
         title('MicroCATs pressure problems: cond. diff. MC-CTD (corrected by CTD pressure)')
         set(gca,'FontSize',12)

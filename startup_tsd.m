@@ -1,12 +1,12 @@
 %This is the Matlab startup file for processing hydro and/or RAPID and/or OSNAP (etc.) mooring data at sea
 
 %%% change the next lines to reflect your directory structure %%%
-project = 'RAPID';
-basedir = '/Users/yfiring/programs/moor_demo/'; %contains osnap, or rpdmoc
-progdir = '/Users/yfiring/programs/gitvcd/'; %contains m_moorproc_toolbox
+project = 'OSNAP';
+basedir = '/Users/tiadot/Library/CloudStorage/OneDrive-NOC/WORK/OSNAP/WORKING_MOOR_CALIB/20242026/osnap'; %contains osnap, or rpdmoc
+progdir = '/Users/tiadot/Library/CloudStorage/OneDrive-NOC/WORK/OSNAP/WORKING_MOOR_CALIB/PROGRAM/'; %contains m_moorproc_toolbox
 use_mexec = 0;
-cruise = 'dy174';
-location = 'atsea';
+cruise = 'dy214';
+location = 'atnoc';
 
 if use_mexec
     MEXEC_G_user.other_programs_root = '/data/pstar/programs/others/'; %gsw, etc.
@@ -21,7 +21,7 @@ end
 %progdir = 'D:\programs\';
 
 % setup for hydro data processing including running m_setup
-addpath(fullfile(progdir,'ocp_hydro_matlab'))
+addpath(fullfile(progdir,'ocp_hydro_matlab-dy214'))
 addpath(genpath(fullfile(progdir,'other_software'))) % gsw library, m_map, etc
 
 %%% end of editing %%%
