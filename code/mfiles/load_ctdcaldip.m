@@ -8,6 +8,7 @@ function [ctd, varargout] = load_ctdcaldip(pd, cast, sensorselec, cnv_time_corre
 
 global MOORPROC_G
 mg = MOORPROC_G;
+sensorstr = num2str(sensorselect); 
 
 switch pd.ctdformat
 
@@ -89,30 +90,25 @@ switch pd.ctdformat
                 ctd.datnum       = ctd.time/86400 + ctd_time_ori; % ctd time in datenum
                 ctd = rmfield(ctd,'time');
                 % if strcmp(mg.cruise,'jc064')
-            case {'dy120','ar304','dy078','dy053','pe399'}
-                if sensorselec==1
-                    [ctd, h]=mload(pd.ctd1hz_file,'time','press','temp1','cond1',' ','q');
-                    ctd.cond = ctd.cond1;
-                    ctd.temp = ctd.temp1;
-                elseif sensorselec == 2
-                    [ctd, h]=mload(pd.ctd1hz_file,'time','press','temp2','cond2',' ','q');
-                    ctd.cond = ctd.cond2;
-                    ctd.temp = ctd.temp2;
+            case {'dy120','ar304','dy078','dy053','pe399','jc238'}
+                if strcmp(mg.mcruise,'jc238')
+                    sensorstr = ''; %use the ones already selected as best
                 end
-                ctd.datnum=datenum(h.data_time_origin)+ctd.time/86400;
-                ctd = rmfield(ctd,'time');
-            case 'jc238'
-                [ctd, h] = mload(pd.ctd1hz_file,'time','press','temp','cond',' ','q');
+                [ctd, h]=mload(pd.ctd1hz_file,'time','press',['temp' sensorstr],['cond' sensorstr],' ','q');
+                ctd.cond = ctd.(['cond' sensorstr]);
+                ctd.temp = ctd.(['temp' sensorstr]);
                 ctd.datnum=datenum(h.data_time_origin)+ctd.time/86400;
                 ctd = rmfield(ctd,'time');
             otherwise
                 %load mstar .nc data without knowing in advance how data
                 %time origin/units are specified
-                varsload = {'time','press','temp','cond'};
-                for vno = 1:length(varsload)
-                    dat = ncread(pd.ctd1hz_file,varsload{vno});
-                    ctd.(varsload{vno}) = dat(:);
-                end
+                dat = ncread(pd.ctd1hzfile, 'press');
+                ctd.press = dat(:);
+                dat = ncread(pd.ctd1hzfile, ['temp' sensorstr]);
+                ctd.temp = dat(:);
+                dat = ncread(pd.ctd1hzfile, ['cond' sensorstr]);
+                ctd.cond = dat(:);
+                %figure out data time origin and use to get datenum time
                 ncid = netcdf.open(pd.ctd1hz_file);
                 [~, ~, na, ~] = netcdf.inq(ncid);
                 gID = netcdf.getConstant("NC_GLOBAL");
@@ -126,8 +122,8 @@ switch pd.ctdformat
                 if isempty(dto)
                     dto = datevec(replace(ncreadatt(pd.ctd1hz_file,'time','units'),'seconds since ',''));
                 end
-                ctd.datenum = ctd.time/86400 + datenum(dto);
-                ctd = rmfield(ctd,'time');
+                dat = ncread(pd.ctd1hzfile, 'time');
+                ctd.datnum = dat(:)/86400 + datenum(dto);
         end
 
 end
@@ -153,7 +149,7 @@ if nargout>1
             end
             bottle.firing='BottlesFired';
         else
-            btlcont=input('No bottle file found. Proceed using CTD stop time only? (Y/N) ','s')
+            btlcont=input('No bottle file found. Proceed using CTD stop time only? (Y/N) ','s');
             if strcmpi(btlcont,'y')
                 bottle.datnum =[];
                 bottle.start_time=[];
