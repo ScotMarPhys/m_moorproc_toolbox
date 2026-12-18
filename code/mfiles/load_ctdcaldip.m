@@ -14,7 +14,7 @@ switch pd.ctdformat
 
     %%%%%%% AOML %%%%%%%
     case 'aoml'
-        load(pd.pd.ctd1hz_file)
+        load(pd.ctd1hz_file)
         disp('aoml')
         switch mg.cruise
             case {'kn221-02','kn221-03'}
@@ -63,8 +63,7 @@ switch pd.ctdformat
 
     %%%%%%% PSTAR %%%%%%%
     case 'pstar'
-        pd.pd.ctd1hz_file
-        [ctd, h]  = pload(pd.pd.ctd1hz_file,'press temp cond time','silent');
+        [ctd, h]  = pload(pd.ctd1hz_file,'press temp cond time','silent');
 
         year   = floor(h.iymd/10000);
         month  = floor((h.iymd - year*10000)/100);

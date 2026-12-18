@@ -18,7 +18,7 @@ calp.cast = input('which cast number? ');
 calp.depl_period = input('which deployment period (e.g. osnap6) ','s');
 
 % ---- parameters ----------------------------------------------------
-calp.sensorselect      = input('which CTD sensor? (1 or 2) ');
+calp.sensorselect      = input('which CTD sensor? (1 for CTD1, 2 CTD2, or enter if your CTD processor has already copied the best one to temp, cond) '); 
 calp.sensor_id        = [332 337];  % MicroCAT ID range (in info.dat) %***
 pd = moor_inoutpaths('cal_coef',calp.cast);
 calp.datadir          = pd.datadir;
